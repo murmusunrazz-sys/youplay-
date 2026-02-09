@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Music Search Player</title>
+
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 40px;
+}
+input {
+  padding: 12px;
+  width: 80%;
+  max-width: 320px;
+  border-radius: 6px;
+  border: none;
+}
+button {
+  padding: 12px 18px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+iframe {
+  margin-top: 25px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎵 Song Search & Play</h2>
+
+<input id="song" placeholder="Song naam likho..." />
+<br>
+<button onclick="play()">Play Song</button>
+
+<div id="player"></div>
+
+<script>
+function play() {
+  let song = document.getElementById("song").value;
+  if (song === "") {
+    alert("Song naam likho");
+    return;
+  }
+
+  let url =
+    "https://www.youtube.com/embed?listType=search&list=" +
+    encodeURIComponent(song) +
+    "&autoplay=1";
+
+  document.getElementById("player").innerHTML =
+    `<iframe width="320" height="180"
+     src="${url}"
+     allow="autoplay; encrypted-media"
+     allowfullscreen></iframe>`;
+}
+</script>
+
+</body>
+</html>
